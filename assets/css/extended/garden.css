@@ -75,6 +75,15 @@ body {
     letter-spacing: .02em;
 }
 
+#menu {
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+#menu::-webkit-scrollbar {
+    display: none;
+}
+
 #menu a {
     position: relative;
     transition: color .2s;
@@ -91,20 +100,23 @@ body {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -4px;
+    bottom: 12px;
     height: 2px;
     border-radius: 2px;
     background: var(--accent);
     transform: scaleX(0);
     transition: transform .25s ease;
+    pointer-events: none;
 }
 
 #menu a:hover::after,
-#menu a.active::after {
+#menu a.active::after,
+#menu a:has(.active)::after {
     transform: scaleX(1);
 }
 
 #menu .active {
+    text-decoration: none;
     border-bottom: none;
 }
 
