@@ -76,8 +76,7 @@ body {
 }
 
 #menu {
-    overflow-y: hidden;
-    scrollbar-width: none;
+    overflow: visible;
 }
 
 #menu::-webkit-scrollbar {
@@ -200,7 +199,6 @@ body {
 .garden-btn:hover {
     background: rgba(255, 255, 255, .26);
     border-color: #fff;
-    transform: translateY(-2px);
 }
 
 .garden-hero .social-icons a {
@@ -225,14 +223,20 @@ body {
     transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
 }
 
-.post-entry:hover {
-    transform: translateY(-3px);
+.post-entry:hover,
+.post-entry:focus-within {
+    transform: none;
     box-shadow: var(--shadow-hover);
     border-color: var(--accent);
 }
 
 .post-entry:active {
-    transform: translateY(-1px);
+    transform: none;
+}
+
+.searchResults li:hover,
+.searchResults li:focus-within {
+    transform: none;
 }
 
 .post-entry .entry-cover {
@@ -458,7 +462,22 @@ body {
 .garden-download:hover {
     border-color: var(--accent);
     box-shadow: var(--shadow-hover) !important;
-    transform: translateY(-2px);
+}
+
+.md-content .anchor {
+    display: inline-flex;
+    opacity: 0;
+    margin-inline-start: .4em;
+    transition: opacity .15s;
+}
+
+.md-content h1:hover .anchor,
+.md-content h2:hover .anchor,
+.md-content h3:hover .anchor,
+.md-content h4:hover .anchor,
+.md-content h5:hover .anchor,
+.md-content h6:hover .anchor {
+    opacity: 1;
 }
 
 .garden-download__icon {
@@ -515,6 +534,12 @@ body {
 @media (max-width: 768px) {
     body {
         font-size: 17px;
+    }
+
+    #menu {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
     }
 
     .garden-hero {
