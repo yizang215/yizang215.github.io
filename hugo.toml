@@ -1,5 +1,5 @@
 # ============================================================
-#  yizang215 的数字花园 —— Hugo 站点主配置
+#  yizang215 资料库 —— Hugo 站点主配置
 #  修改后本地预览：双击 preview.bat（或 hugo server）
 #  详细说明见 docs/使用手册.md
 # ============================================================
@@ -8,7 +8,7 @@ baseURL = 'https://yizang215.github.io/'
 locale = 'zh-cn'
 defaultContentLanguage = 'zh'
 hasCJKLanguage = true          # 中文字数/阅读时长统计更准确
-title = 'yizang215 的数字花园'
+title = 'yizang215 资料库'
 theme = 'PaperMod'
 enableRobotsTXT = true
 enableEmoji = true
@@ -41,7 +41,7 @@ timeZone = 'Asia/Shanghai'
 
 [params]
   env = 'production'
-  description = '学习笔记与项目作品集：物理化学、量子力学、MATLAB/Simulink、Android 与各类小工具。'
+  description = '学习笔记、课程资料与开源工具归档分享'
   author = 'yizang215'
   defaultTheme = 'auto'            # 跟随系统深浅色
   mainSections = ['notes', 'projects']
@@ -59,20 +59,23 @@ timeZone = 'Asia/Shanghai'
   math = true                      # 全站启用 KaTeX 公式渲染
 
   [params.homeInfoParams]
-    Title = '你好，这里是 yizang215 的数字花园'
-    Content = '把学到的、做出来的东西种在这里：物理化学与量子力学笔记、MATLAB/Simulink 仿真、Android 应用和一些顺手写的小工具。'
+    Title = 'yizang215 资料库'
+    Content = '学习笔记、课程资料与开源工具归档分享。'
     heroImage = 'images/hero.jpg'
     avatar = 'images/avatar.jpg'
 
   [[params.homeInfoParams.buttons]]
-    name = '读笔记'
+    name = '笔记'
     url = '/notes/'
   [[params.homeInfoParams.buttons]]
-    name = '看项目'
+    name = '项目'
     url = '/projects/'
   [[params.homeInfoParams.buttons]]
-    name = '关于我'
-    url = '/about/'
+    name = '归档'
+    url = '/archives/'
+  [[params.homeInfoParams.buttons]]
+    name = '搜索'
+    url = '/search/'
 
   [[params.socialIcons]]
     name = 'github'
@@ -126,8 +129,3 @@ timeZone = 'Asia/Shanghai'
     name = '搜索'
     url = '/search/'
     weight = 50
-  [[menu.main]]
-    identifier = 'about'
-    name = '关于'
-    url = '/about/'
-    weight = 60

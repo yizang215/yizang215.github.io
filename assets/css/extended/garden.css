@@ -318,6 +318,9 @@ body {
 .post-content img {
     border-radius: 10px;
     margin-inline: auto;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    background: #fff;
     cursor: zoom-in;
 }
 

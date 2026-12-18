@@ -11,7 +11,7 @@ math = false
   alt = '水墨书卷与长龙插画'
 +++
 
-**rc-bakery-trainer** 是我公开在 GitHub 上的一个个人小项目，用于为《逆向坍塌：面包房行动》（Reverse Collapse: Code Name Bakery）提供外部内存读取与修改能力。
+**rc-bakery-trainer** 是一个面向《逆向坍塌：面包房行动》（Reverse Collapse: Code Name Bakery）的 Python ctypes + IL2CPP 外部内存读取与修改工具。
 
 ## 技术方案概览
 
