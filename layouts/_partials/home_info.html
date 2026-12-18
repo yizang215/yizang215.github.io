@@ -1,0 +1,32 @@
+{{- /* 首页顶部大图卡片（覆盖 PaperMod 的 home_info.html）
+     图片、标题、简介、按钮都在 hugo.toml 的 [params.homeInfoParams] 里改 */ -}}
+{{- with site.Params.homeInfoParams }}
+{{- $bg := "" }}
+{{- with .heroImage }}{{ with resources.Get . }}
+  {{- $bg = (.Resize "1920x webp q78").RelPermalink }}
+{{- end }}{{ end }}
+<article class="first-entry home-info garden-hero"{{ with $bg }} style="--hero-bg: url('{{ . }}')"{{ end }}>
+  <div class="garden-hero__inner">
+    {{- with .avatar }}{{ with resources.Get . }}
+    {{- $a := .Fill "240x240 webp q85" }}
+    <img class="garden-hero__avatar" src="{{ $a.RelPermalink }}" width="120" height="120" alt="头像" draggable="false">
+    {{- end }}{{ end }}
+    <header class="entry-header">
+      <h1>{{ .Title | markdownify }}</h1>
+    </header>
+    <div class="entry-content">
+      {{ .Content | markdownify }}
+    </div>
+    {{- with .buttons }}
+    <nav class="garden-hero__buttons">
+      {{- range . }}
+      <a class="garden-btn" href="{{ .url | relURL }}">{{ .name }}</a>
+      {{- end }}
+    </nav>
+    {{- end }}
+    <footer class="entry-footer">
+      {{ partial "social_icons.html" (dict "align" "center") }}
+    </footer>
+  </div>
+</article>
+{{- end -}}

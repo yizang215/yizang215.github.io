@@ -1,0 +1,527 @@
+/* ============================================================
+   garden.css —— 站点自定义样式（PaperMod 会自动合并 assets/css/extended/ 下的 css）
+   想换主色：改下面 --accent 两处即可
+   ============================================================ */
+
+:root {
+    --accent: #3d6b64;            /* 黛青：浅色模式主色 */
+    --accent-soft: rgba(61, 107, 100, .10);
+    --theme: #f6f3ec;              /* 宣纸底色 */
+    --entry: #fffdf8;
+    --code-bg: #efebe2;
+    --border: #e6e0d4;
+    --radius: 12px;
+    --main-width: 760px;
+    --shadow: 0 1px 2px rgba(40, 35, 25, .06), 0 6px 20px rgba(40, 35, 25, .06);
+    --shadow-hover: 0 2px 4px rgba(40, 35, 25, .08), 0 14px 34px rgba(40, 35, 25, .12);
+}
+
+:root[data-theme="dark"] {
+    --accent: #8cc1b6;
+    --accent-soft: rgba(140, 193, 182, .12);
+    --theme: #1b1d1f;
+    --entry: #24272a;
+    --code-bg: #2e3236;
+    --border: #33373b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 20px rgba(0, 0, 0, .25);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 14px 34px rgba(0, 0, 0, .4);
+}
+
+/* ---------- 字体：西文/数字 Times New Roman，中文仿宋 ---------- */
+body,
+.post-content,
+.entry-content,
+.page-header,
+.post-title,
+.entry-header h2,
+.nav,
+.footer,
+input,
+button {
+    font-family: "Times New Roman", Times, "FangSong", "仿宋", "STFangsong", "FangSong_GB2312", serif;
+}
+
+body {
+    font-size: 18px;
+    line-height: 1.85;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+
+.post-content code,
+.post-content pre,
+.post-content pre code {
+    font-family: Consolas, "Cascadia Code", "JetBrains Mono", Menlo, monospace, "FangSong";
+}
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---------- 顶部导航 ---------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--theme) 82%, transparent);
+    backdrop-filter: saturate(160%) blur(10px);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav .logo a {
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+#menu a {
+    position: relative;
+    transition: color .2s;
+}
+
+#menu a:hover,
+#menu a.active,
+#menu .active {
+    color: var(--accent);
+}
+
+#menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform .25s ease;
+}
+
+#menu a:hover::after,
+#menu a.active::after {
+    transform: scaleX(1);
+}
+
+#menu .active {
+    border-bottom: none;
+}
+
+/* ---------- 首页大图卡片 ---------- */
+.garden-hero {
+    position: relative;
+    width: min(var(--nav-width), calc(100vw - 2 * var(--gap)));
+    left: 50%;
+    transform: translateX(-50%);
+    min-height: 420px;
+    margin: 8px 0 calc(var(--gap) * 1.5);
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    background:
+        linear-gradient(180deg, rgba(10, 18, 20, .05) 0%, rgba(10, 18, 20, .35) 45%, rgba(10, 18, 20, .82) 100%),
+        var(--hero-bg, linear-gradient(135deg, #3d6b64, #1b1d1f)) center 30% / cover no-repeat;
+    box-shadow: var(--shadow-hover);
+    color: #f5f2ea;
+}
+
+.garden-hero__inner {
+    width: 100%;
+    padding: 56px 40px 30px;
+    text-align: center;
+}
+
+.garden-hero__avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+    margin: 0 auto 14px;
+    object-fit: cover;
+}
+
+.garden-hero h1 {
+    color: #fff;
+    font-size: 34px;
+    line-height: 1.35;
+    margin: 0 0 10px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .45);
+}
+
+.garden-hero .entry-content {
+    color: rgba(255, 255, 255, .9);
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 17px;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    display: block;
+    overflow: visible;
+}
+
+.garden-hero__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px 0 10px;
+}
+
+.garden-btn {
+    display: inline-block;
+    padding: 7px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .12);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #fff !important;
+    font-size: 16px;
+    transition: background .2s, transform .2s, border-color .2s;
+}
+
+.garden-btn:hover {
+    background: rgba(255, 255, 255, .26);
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+.garden-hero .social-icons a {
+    color: rgba(255, 255, 255, .85);
+}
+
+.garden-hero .social-icons a:hover {
+    color: #fff;
+}
+
+.garden-hero .entry-footer {
+    margin-top: 6px;
+}
+
+/* ---------- 文章卡片 ---------- */
+.post-entry {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
+}
+
+.post-entry:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+}
+
+.post-entry:active {
+    transform: translateY(-1px);
+}
+
+.post-entry .entry-cover {
+    margin: calc(var(--gap) * -1) calc(var(--gap) * -1) var(--gap);
+    border-radius: 0;
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+}
+
+.post-entry .entry-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.post-entry:hover .entry-cover img {
+    transform: scale(1.04);
+}
+
+.entry-header h2 {
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.post-entry:hover .entry-header h2 {
+    color: var(--accent);
+}
+
+.entry-footer {
+    font-size: 14px;
+}
+
+/* 标签小胶囊 */
+.post-tags a,
+.terms-tags a {
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid transparent;
+    transition: border-color .2s, color .2s;
+}
+
+.post-tags a:hover,
+.terms-tags a:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ---------- 文章页 ---------- */
+.post-single .entry-cover {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.post-title {
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.post-content a {
+    color: var(--accent);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 45%, transparent);
+    transition: box-shadow .2s;
+}
+
+.post-content a:hover {
+    box-shadow: 0 2px 0 var(--accent);
+}
+
+.post-content h2 {
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-content h2::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: .9em;
+    margin-right: 10px;
+    border-radius: 3px;
+    background: var(--accent);
+    vertical-align: -.08em;
+}
+
+.post-content blockquote {
+    border-inline-start: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 18px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.post-content img {
+    border-radius: 10px;
+    margin-inline: auto;
+    cursor: zoom-in;
+}
+
+.post-content table {
+    border-radius: 8px;
+}
+
+.toc {
+    border-radius: var(--radius);
+    background: var(--entry);
+    border: 1px solid var(--border);
+}
+
+/* 阅读进度条 */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2.5px;
+    background: var(--accent);
+    z-index: 120;
+    transition: width .08s linear;
+    pointer-events: none;
+}
+
+/* 提示框（shortcode: callout） */
+.garden-callout {
+    margin: 18px 0;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--accent);
+    background: var(--accent-soft);
+}
+
+.garden-callout--tip {
+    --callout-color: #2f7d5b;
+    border-inline-start-color: var(--callout-color);
+    background: rgba(47, 125, 91, .10);
+}
+
+.garden-callout--warn {
+    --callout-color: #b4692c;
+    border-inline-start-color: var(--callout-color);
+    background: rgba(180, 105, 44, .11);
+}
+
+:root[data-theme="dark"] .garden-callout--tip {
+    --callout-color: #6bc49c;
+    background: rgba(107, 196, 156, .12);
+}
+
+:root[data-theme="dark"] .garden-callout--warn {
+    --callout-color: #e5a463;
+    background: rgba(229, 164, 99, .13);
+}
+
+.garden-callout__title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--callout-color, var(--accent));
+}
+
+.garden-callout__body > :first-child {
+    margin-top: 0;
+}
+
+.garden-callout__body > :last-child {
+    margin-bottom: 0;
+}
+
+/* 图片灯箱 */
+.garden-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(12, 14, 16, .84);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity .18s ease;
+    cursor: zoom-out;
+}
+
+.garden-lightbox[hidden] {
+    display: none;
+}
+
+.garden-lightbox.is-open {
+    opacity: 1;
+}
+
+.garden-lightbox img {
+    max-width: min(92vw, 1280px);
+    max-height: 90vh;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .55);
+    object-fit: contain;
+}
+
+/* 下载按钮（shortcode: download） */
+.post-content a.garden-download,
+.garden-download {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    box-shadow: var(--shadow) !important;
+    text-decoration: none;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+
+.post-content a.garden-download:hover,
+.garden-download:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover) !important;
+    transform: translateY(-2px);
+}
+
+.garden-download__icon {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .03em;
+}
+
+.garden-download__meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+.garden-download__title {
+    color: var(--primary);
+}
+
+.garden-download__desc {
+    color: var(--secondary);
+    font-size: 14px;
+}
+
+/* 列表页头部 */
+.page-header h1 {
+    font-size: 34px;
+}
+
+.page-header .post-description {
+    color: var(--secondary);
+}
+
+/* 分页按钮 */
+.pagination a {
+    background: var(--accent);
+    border-radius: 999px;
+}
+
+/* 返回顶部 */
+.top-link {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 768px) {
+    body {
+        font-size: 17px;
+    }
+
+    .garden-hero {
+        min-height: 360px;
+        border-radius: 14px;
+    }
+
+    .garden-hero__inner {
+        padding: 40px 20px 22px;
+    }
+
+    .garden-hero h1 {
+        font-size: 26px;
+    }
+
+    .post-title {
+        font-size: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
