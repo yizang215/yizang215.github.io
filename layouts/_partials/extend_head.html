@@ -5,7 +5,7 @@
 
 {{- /* 全站固定插画背景：与 hugo.toml 的 params.homeInfoParams.heroImage 共用一张图 */ -}}
 {{- with site.Params.homeInfoParams.heroImage }}{{ with resources.Get . }}
-  {{- $bg := .Resize "1920x webp q76" }}
+  {{- $bg := cond (gt .Width 1920) (.Resize "1920x webp q82") (.Process "webp q88") }}
   <style>:root { --site-bg: url('{{ $bg.RelPermalink }}'); }</style>
 {{- end }}{{ end }}
 
