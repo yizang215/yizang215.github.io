@@ -1,0 +1,53 @@
+{{- /* 右侧边栏挂件：文章目录（详情页）、站内快速搜索、最近更新、热门标签 */ -}}
+
+{{- /* 1. 仅在文章/项目详情页且存在标题目录时置顶显示常驻目录 */ -}}
+{{- if and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") (.Param "ShowToc") (strings.Contains .TableOfContents "<li>") }}
+<section class="sidebar-card sidebar-toc">
+  <h2 class="sidebar-card__title">本页目录</h2>
+  <nav class="sidebar-toc__body" aria-label="本页目录">
+    {{ .TableOfContents }}
+  </nav>
+</section>
+{{- end }}
+
+{{- /* 2. 站内快速搜索 */ -}}
+<section class="sidebar-card">
+  <h2 class="sidebar-card__title">站内搜索</h2>
+  <form class="sidebar-search" action="{{ "search/" | relURL }}" method="get" role="search">
+    <input class="sidebar-search__input" type="search" name="q" placeholder="搜索笔记、项目或标签..." aria-label="站内搜索" autocomplete="off" maxlength="64">
+    <button class="sidebar-search__btn" type="submit">搜索</button>
+  </form>
+</section>
+
+{{- /* 3. 最近更新 */ -}}
+{{- $recent := first 6 (where site.RegularPages "Type" "in" site.Params.mainSections) }}
+{{- if $recent }}
+<section class="sidebar-card">
+  <h2 class="sidebar-card__title">最近更新</h2>
+  <ul class="sidebar-recent">
+    {{- range $recent }}
+    <li>
+      <span class="sidebar-recent__date">{{ .Date.Format "01-02" }}</span>
+      <a class="sidebar-recent__link" href="{{ .Permalink }}">{{ .Title }}</a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+
+{{- /* 4. 热门标签 */ -}}
+{{- if site.Taxonomies.tags }}
+<section class="sidebar-card">
+  <h2 class="sidebar-card__title">标签分类</h2>
+  <ul class="sidebar-tags">
+    {{- range site.Taxonomies.tags.ByCount }}
+    <li>
+      <a href="{{ .Page.Permalink }}">
+        <span>{{ .Page.LinkTitle }}</span>
+        <span class="sidebar-tags__count">{{ .Count }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}

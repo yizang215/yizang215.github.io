@@ -1,5 +1,27 @@
-{{- /* 页脚附加交互脚本（仅在文章页注入，零外部依赖） */ -}}
-{{- if and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") }}
+{{- /* 页脚附加交互脚本（零外部依赖） */ -}}
+{{- if eq .Layout "search" }}
+<script>
+(() => {
+  // 支持从侧边栏搜索框跳转 /search/?q=关键词 并自动触发检索
+  const q = new URLSearchParams(window.location.search).get('q');
+  if (!q) return;
+  let tries = 0;
+  const run = () => {
+    const input = document.getElementById('searchInput');
+    const results = document.getElementById('searchResults');
+    if (!input || !results) return;
+    if (!input.disabled) {
+      input.value = q;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      if (results.children.length > 0 || tries >= 25) return;
+    }
+    if (tries++ < 30) setTimeout(run, 100);
+  };
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', () => setTimeout(run, 120));
+})();
+</script>
+{{- else if and (eq .Kind "page") (ne .Layout "archives") }}
 <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <div class="garden-lightbox" id="garden-lightbox" role="dialog" aria-modal="true" aria-label="图片预览" hidden>
   <img id="garden-lightbox-img" alt="">

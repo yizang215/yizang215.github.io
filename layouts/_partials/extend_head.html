@@ -1,7 +1,13 @@
 {{- /* 每个页面 <head> 里追加的内容（覆盖 PaperMod 的 extend_head.html） */ -}}
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1d1f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#16191c" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | absURL }}">
+
+{{- /* 全站固定插画背景：与 hugo.toml 的 params.homeInfoParams.heroImage 共用一张图 */ -}}
+{{- with site.Params.homeInfoParams.heroImage }}{{ with resources.Get . }}
+  {{- $bg := .Resize "1920x webp q76" }}
+  <style>:root { --site-bg: url('{{ $bg.RelPermalink }}'); }</style>
+{{- end }}{{ end }}
 
 {{- /* KaTeX 数学公式：hugo.toml 里 params.math = true 全站开启；单篇可在 front matter 写 math = false 关闭 */ -}}
 {{- if (.Param "math") }}
