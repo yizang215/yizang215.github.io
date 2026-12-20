@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>正在前往新站 | yizang215 资料库</title>
+  <meta http-equiv="refresh" content="2;url=https://mygardon-site.pages.dev/">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f6f3ec;
+      color: #1e1e1e;
+      font-family: "Times New Roman", "FangSong", "仿宋", serif;
+    }
+    .card {
+      max-width: 460px;
+      width: 100%;
+      background: #fffdf8;
+      border: 1px solid rgba(60, 52, 40, .14);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(34, 30, 22, .08);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      color: #3d6b64;
+    }
+    p {
+      margin: 8px 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #555;
+    }
+    a.btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 9px 24px;
+      border-radius: 999px;
+      background: #3d6b64;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+    }
+  </style>
+  <script>
+    const target = 'https://mygardon-site.pages.dev' + window.location.pathname + window.location.search + window.location.hash;
+    window.location.replace(target);
+  </script>
+</head>
+<body>
+  <div class="card">
+    <h1>yizang215 资料库已迁移</h1>
+    <p>正在自动跳转到新站点。</p>
+    <a class="btn" id="jump-link" href="https://mygardon-site.pages.dev/">立即前往新站</a>
+  </div>
+  <script>
+    document.getElementById('jump-link').href = 'https://mygardon-site.pages.dev' + window.location.pathname + window.location.search + window.location.hash;
+  </script>
+</body>
+</html>
