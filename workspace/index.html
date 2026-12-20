@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>workspace — Personal Google Workspace Desktop Tool</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", "FangSong", "仿宋", serif;
+      line-height: 1.75;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: normal;
+      margin: 0 0 8px;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 8px;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: normal;
+      margin: 28px 0 8px;
+    }
+    p, li {
+      font-size: 16px;
+    }
+    a {
+      color: #000000;
+      text-decoration: underline;
+    }
+    hr {
+      border: 0;
+      border-top: 0.5px solid #000000;
+      margin: 28px 0;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 12px;
+      border-top: 0.5px solid #000000;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>workspace</h1>
+    <p>Personal Google Workspace Desktop Tool / 个人本地 Google Workspace 桌面工具</p>
+
+    <h2>Overview / 应用简介</h2>
+    <p>
+      workspace is a personal, local-only desktop integration built for the owner's own workstation.
+      It connects directly to official Google APIs so the authorized owner can manage personal emails,
+      files, calendar events, documents, spreadsheets, and presentations from a local desktop assistant
+      without relying on any third-party cloud server.
+    </p>
+    <p>
+      workspace 是仅供开发者本人在个人电脑上使用的本地桌面集成工具，直接调用 Google 官方 API，
+      用于在本地管理个人 Gmail、Google Drive、Google Calendar、Google Docs、Google Sheets 与 Google Slides，
+      不依赖任何第三方云端后端服务器。
+    </p>
+
+    <h2>Supported Services / 支持的服务</h2>
+    <ul>
+      <li>Gmail: search, read, draft, send, label, and trash messages at the owner's explicit request.</li>
+      <li>Google Drive: search, inspect, download/export, upload, organize, and trash files.</li>
+      <li>Google Calendar: list calendars, query, create, update, and delete events.</li>
+      <li>Google Docs, Sheets, and Slides: read, create, and update documents, spreadsheets, and presentations.</li>
+    </ul>
+
+    <h2>Security &amp; Local Storage / 安全与本地存储</h2>
+    <p>
+      There is no remote backend server for workspace. OAuth 2.0 tokens are stored solely on the owner's
+      local Windows machine, encrypted with Windows Data Protection API (DPAPI, CurrentUser scope).
+      No user data is uploaded to, stored on, or shared with any external service other than official Google APIs.
+    </p>
+
+    <hr>
+
+    <h2>Documents &amp; Contact / 相关文档与联系</h2>
+    <ul>
+      <li><a href="privacy.html">Privacy Policy / 隐私权政策</a></li>
+      <li><a href="terms.html">Terms of Service / 服务条款</a></li>
+      <li>Developer Contact / 开发者邮箱：<a href="mailto:barmoreballeza@gmail.com">barmoreballeza@gmail.com</a></li>
+    </ul>
+
+    <footer>
+      Application: workspace &nbsp;|&nbsp; Last updated: 2026-12-21
+    </footer>
+  </main>
+</body>
+</html>

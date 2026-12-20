@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — workspace</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", "FangSong", "仿宋", serif;
+      line-height: 1.75;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: normal;
+      margin: 0 0 8px;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 8px;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: normal;
+      margin: 26px 0 8px;
+    }
+    p, li {
+      font-size: 16px;
+    }
+    a {
+      color: #000000;
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 12px;
+      border-top: 0.5px solid #000000;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy / 隐私权政策</h1>
+    <p>Application: workspace &nbsp;|&nbsp; Effective Date / 生效日期: 2026-12-21</p>
+
+    <h2>1. Who This Policy Covers / 适用范围</h2>
+    <p>
+      This Privacy Policy describes how the personal desktop application <strong>workspace</strong>
+      accesses, uses, stores, and protects Google user data. workspace is developed and operated solely
+      for personal use by the owner on a local Windows computer and is not offered as a public SaaS product.
+    </p>
+    <p>
+      本隐私权政策说明个人桌面工具 workspace 如何访问、使用、存储和保护 Google 用户数据。
+      workspace 仅用于开发者本人在本地 Windows 电脑上的个人授权操作，不面向公众提供托管服务。
+    </p>
+
+    <h2>2. Google User Data Accessed / 访问的 Google 用户数据范围</h2>
+    <p>When explicitly authorized by the user through Google OAuth 2.0, workspace requests access to:</p>
+    <ul>
+      <li>Email address (<code>openid</code>, <code>userinfo.email</code>) to identify which authorized account is selected.</li>
+      <li>Gmail (<code>gmail.modify</code>, <code>gmail.compose</code>, <code>gmail.send</code>) to search, read, draft, send, label, and trash messages.</li>
+      <li>Google Drive (<code>drive</code>) to search, download/export, upload, create folders, rename/move, and trash files.</li>
+      <li>Google Calendar (<code>calendar</code>) to list, read, create, update, and delete calendar events.</li>
+      <li>Google Docs (<code>documents</code>), Google Sheets (<code>spreadsheets</code>), and Google Slides (<code>presentations</code>) to read, create, and edit documents, spreadsheets, and presentations.</li>
+    </ul>
+
+    <h2>3. How Data Is Used / 数据用途</h2>
+    <p>
+      All Google user data is accessed strictly in real time on the user's local machine to execute
+      requests directly initiated by the user (for example, searching inbox messages, exporting a Drive file,
+      reading or updating a spreadsheet, or scheduling a calendar event).
+      Data is never used for advertising, profiling, selling, data brokerage, or training general-purpose AI/ML models.
+    </p>
+    <p>
+      所有数据仅在用户明确发起操作时于本机实时调用，绝不用于广告、画像、出售、第三方数据共享，
+      也不用于训练任何通用人工智能或机器学习模型。
+    </p>
+
+    <h2>4. Data Storage, Transfer, and Security / 存储、传输与安全保护</h2>
+    <ul>
+      <li><strong>No developer backend server:</strong> workspace runs strictly locally on the user's Windows device and communicates directly with official Google API endpoints over HTTPS.</li>
+      <li><strong>Encrypted token storage:</strong> OAuth 2.0 access and refresh tokens are encrypted using the Windows Data Protection API (DPAPI, CurrentUser scope) before being written to the local disk. Only the same Windows user account on the same machine can decrypt them.</li>
+      <li><strong>No third-party sharing:</strong> workspace does not transfer, sell, rent, or disclose Google user data or credentials to any third party.</li>
+    </ul>
+
+    <h2>5. Google API Services User Data Policy / 合规声明</h2>
+    <p>
+      workspace's use and transfer to any other app of information received from Google APIs will adhere to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.
+    </p>
+    <p>
+      workspace 对从 Google API 获取的信息之使用与处理严格遵守 Google API 服务用户数据政策（含“有限使用 / Limited Use”要求）。
+    </p>
+
+    <h2>6. Data Retention, Deletion, and Revoking Access / 数据保留、删除与撤销授权</h2>
+    <ul>
+      <li>workspace does not maintain any cloud database or backup of Google user data.</li>
+      <li>You can revoke workspace's access at any time at <a href="https://myaccount.google.com/permissions">Google Account Permissions</a>.</li>
+      <li>You can immediately delete locally stored encrypted OAuth tokens using the local management command (<code>auth.ps1 remove &lt;alias&gt;</code>) or by deleting the local token files under <code>secrets\tokens\</code>.</li>
+    </ul>
+
+    <h2>7. Contact / 联系方式</h2>
+    <p>
+      For any privacy questions regarding workspace, please contact:
+      <a href="mailto:barmoreballeza@gmail.com">barmoreballeza@gmail.com</a>
+    </p>
+
+    <footer>
+      <a href="index.html">Back to Home / 返回首页</a> &nbsp;|&nbsp; <a href="terms.html">Terms of Service / 服务条款</a>
+    </footer>
+  </main>
+</body>
+</html>
